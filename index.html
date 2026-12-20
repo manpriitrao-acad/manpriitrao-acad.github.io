@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manpreet Yadav</title>
-<meta name="claude:search" content="A scientific personal website for a magnetic resonance researcher. It is black and white, with separate pages for home, about, research, skills, code, manuscripts and contact. The home page shows an animated Bloch sphere showing spin precession above a MAS NMR spectrum; the code page is styled like a GitHub repositories tab. Also known as an academic portfolio, personal homepage or researcher profile.">
+<meta name="claude:search" content="A scientific personal website for a magnetic resonance researcher. It is black and white over a moving blue-cyan wave background, with separate pages for home, about, research, skills, code, manuscripts and contact. The home page shows an animated Bloch sphere showing spin precession above a MAS NMR spectrum; the code page is styled like a GitHub repositories tab. Also known as an academic portfolio, personal homepage or researcher profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000000;--bg2:#0a0a0a;--panel:#111111;--line:#2a2a2a;--ink:#ffffff;--mute:#a3a3a3;--acc:#ffffff;--acc2:#d4d4d4}
+:root{color-scheme:dark;--bg:#000000;--bg2:#0a0a0a;--panel:rgba(14,16,20,.82);--line:#2a2a2a;--ink:#ffffff;--mute:#a3a3a3;--acc:#ffffff;--acc2:#d4d4d4}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.view,footer{position:relative;z-index:1}
 .view{display:none;min-height:calc(100vh - 150px)}.view.on{display:block}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;color:var(--ink)}
@@ -25,6 +27,7 @@ a{color:var(--acc)}
 </style>
 </head>
 <body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -40,7 +43,7 @@ nav .links a.cur{color:var(--bg);background:var(--ink)}
 <nav><div class="wrap"><a class="brand" href="#home"><b>M<span>·</span>Yadav</b></a><div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#code">Code</a><a href="#work">Manuscripts</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
-.hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero{background:transparent;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
 .hero p.role{font-size:clamp(18px,2vw,21px);color:var(--acc);margin:16px 0 10px;font-weight:500}
@@ -108,7 +111,7 @@ nav .links a.cur{color:var(--bg);background:var(--ink)}
 </div></section>
 
 <style>
-#research{background:var(--bg2);border-block:1px solid var(--line)}
+#research{background:transparent;border-block:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .card svg{width:100%;height:120px;display:block;background:#0a0a0a;border-radius:10px}
@@ -190,7 +193,7 @@ nav .links a.cur{color:var(--bg);background:var(--ink)}
 </div></section>
 
 <style>
-#work{background:var(--bg2);border-block:1px solid var(--line)}
+#work{background:transparent;border-block:1px solid var(--line)}
 .pub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
 .pub .yr{font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--acc2)}
 .pub h3{font-size:20px;margin-bottom:6px;line-height:1.25}
@@ -268,6 +271,20 @@ function draw(){const s=q.value.trim().toLowerCase();
  box.innerHTML=list.length?list.map(r=>'<div class="repo"><div class="top"><a class="n" href="'+(r.u||'https://github.com/manpriitrao-acad')+'">'+r.n+'</a><span class="vis">'+r.s+'</span></div><p>'+r.d+'</p><div class="topics">'+r.t.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="meta"><span><b style="background:'+LC[r.l]+'"></b>'+r.l+'</span></div></div>').join(''):'<p class="empty">No repositories match this search.</p>'}
 [q,lang,st].forEach(e=>e.addEventListener('input',draw));draw();
 
+
+
+/* moving blue-cyan background: flowing wave lines on canvas */
+const cv=document.getElementById('bgfx'),cx2=cv.getContext('2d');let W2=0,H2=0,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W2=innerWidth;H2=innerHeight;cv.width=W2*d;cv.height=H2*d;cx2.setTransform(d,0,0,d,0,0)}
+function frame(t){const g=cx2.createLinearGradient(0,0,W2,H2);g.addColorStop(0,'#1d4ed8');g.addColorStop(.5,'#0ea5e9');g.addColorStop(1,'#22d3ee');
+ cx2.clearRect(0,0,W2,H2);const glow=cx2.createRadialGradient(W2*.8,H2*.2,0,W2*.8,H2*.2,Math.max(W2,H2)*.7);glow.addColorStop(0,'rgba(14,165,233,.18)');glow.addColorStop(1,'rgba(0,0,0,0)');cx2.fillStyle=glow;cx2.fillRect(0,0,W2,H2);
+ cx2.strokeStyle=g;cx2.lineWidth=1.2;const n=16,s=t/1000;
+ for(let k=0;k<n;k++){const base=H2*(.15+.7*k/(n-1)),A=18+14*Math.sin(k*.7),ph=k*.55;cx2.globalAlpha=.10+.22*(.5+.5*Math.sin(s*.4+k));cx2.beginPath();
+  for(let x=0;x<=W2;x+=8){const y=base+A*Math.sin(x*.006+s*.6+ph)+A*.6*Math.sin(x*.013-s*.35+ph*1.7);x?cx2.lineTo(x,y):cx2.moveTo(x,y)}cx2.stroke()}
+ cx2.globalAlpha=1}
+function loop(t){if(!document.hidden&&t-last>33){last=t;frame(t)}requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>{size();frame(performance.now())});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)frame(0);else requestAnimationFrame(loop);
 
 /* separate pages: show one view at a time */
 const views=[...document.querySelectorAll('.view')],navl=[...document.querySelectorAll('nav .links a')];
