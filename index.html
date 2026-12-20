@@ -273,7 +273,7 @@ function draw(){const s=q.value.trim().toLowerCase();
 const views=[...document.querySelectorAll('.view')],navl=[...document.querySelectorAll('nav .links a')];
 function route(){let id=location.hash.slice(1);if(!views.some(v=>v.id===id))id='home';
  views.forEach(v=>v.classList.toggle('on',v.id===id));navl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
- scrollTo(0,0);document.title=id==='home'?'Manpreet Yadav':'Manpreet Yadav · '+navl.find(a=>a.getAttribute('href')==='#'+id).textContent}
+ scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),60);document.title=id==='home'?'Manpreet Yadav':'Manpreet Yadav · '+navl.find(a=>a.getAttribute('href')==='#'+id).textContent}
 addEventListener('hashchange',route);route();
 
 /* MAS spectrum: centre band + sidebands */
