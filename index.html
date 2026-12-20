@@ -53,8 +53,8 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--
 <header class="hero band"><div class="wrap">
   <div>
     <h1>Manpreet Yadav</h1>
-    <p class="role">Magnetic resonance · Spin dynamics · Quantum sensing</p>
-    <p class="sub">Chemist working where solid-state NMR meets spin physics: probing ion dynamics in battery materials and learning how spins can be used as quantum sensors.</p>
+    <p class="role">Solid-state NMR · Spin dynamics · Battery materials</p>
+    <p class="sub">Chemist working where solid-state NMR meets spin physics: probing how ions sit and move inside battery materials, and the theory that explains what the spectra show.</p>
     <div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="#research">See research</a></div>
   </div>
   <svg id="bloch" viewBox="0 0 560 460" role="img" aria-label="A spin vector precessing around the magnetic field on a Bloch sphere, above a magic-angle-spinning NMR spectrum with spinning sidebands">
@@ -94,7 +94,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--
   <div>
     <h2>About</h2>
     <p>I trained as a chemist, with an MSc in Chemical Sciences from the Indian Institute of Science, Bangalore. My research home is the Magnetic Resonance Lab at the Solid State and Structural Chemistry Unit, IISc, where I use magic-angle-spinning NMR to see how sodium and other ions sit and move inside solid battery materials.</p>
-    <p>What keeps me going is the theory underneath the spectra: spin Hamiltonians, the density matrix, average Hamiltonian theory and the group theory that ties them together. That same mathematics is why I am drawn to nitrogen-vacancy centres in diamond, where a single electron spin becomes a sensor for magnetic fields, temperature and nearby nuclear spins.</p>
+    <p>What keeps me going is the theory underneath the spectra: spin Hamiltonians, the density matrix, average Hamiltonian theory and the group theory that ties them together. I enjoy deriving these results step by step and turning them into simulations that can be checked against experiment.</p>
     <p class="note">Draft bio written from known details; replace with your own text from your CV.</p>
   </div>
   <div class="facts">
@@ -118,7 +118,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--
 </style>
 <section id="research" class="band"><div class="wrap">
   <h2>Research</h2>
-  <p class="lead">Two projects from the MagRes Lab and one direction I am building towards. Unpublished results are not shown here.</p>
+  <p class="lead">Two projects from the MagRes Lab. Unpublished results are not shown here.</p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -165,12 +165,12 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--
 </style>
 <section id="code" class="band"><div class="wrap">
   <h2>Code</h2>
-  <p class="lead">Simulation and analysis code for magnetic resonance and NV-centre physics, written in Python.</p>
+  <p class="lead">Simulation and analysis code for solid-state NMR and spin dynamics, written in Python.</p>
   <div class="gh">
     <aside class="prof">
       <div class="av" aria-hidden="true">MY</div>
       <div><h3>Manpreet Yadav</h3><p class="h">manpriitrao-acad</p></div>
-      <p>Spin dynamics, solid-state NMR and quantum sensing, in code.</p>
+      <p>Spin dynamics and solid-state NMR, in code.</p>
       <a class="btn" href="https://github.com/manpriitrao-acad">View profile on GitHub</a>
     </aside>
     <div>
@@ -217,7 +217,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <section id="contact" class="band"><div class="wrap">
   <div>
     <h2>Contact</h2>
-    <p class="lead">Open to conversations about PhD positions, collaborations in solid-state NMR and spin dynamics, and research questions on NV centres.</p>
+    <p class="lead">Open to conversations about PhD positions, collaborations in solid-state NMR and spin dynamics.</p>
   </div>
   <div>
     <div class="cl" id="cl"></div>
@@ -230,13 +230,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 {
 const cards=[
  {t:'Sodium locality in multi-metal NASICON',tag:'Manuscript in preparation',c:1,d:'Multinuclear MAS NMR of NASICON-type sodium cathode materials with mixed transition metals, to see how sodium sites change as the metal mix changes.',k:['²³Na','³¹P','²⁷Al','⁵¹V','Quadrupolar NMR'],s:'nasicon'},
- {t:'Low-power ¹⁹F decoupling under fast MAS',tag:'Simulations and experiments',d:'Testing how well low-power ¹⁹F decoupling works at 35 kHz MAS for ¹³C detection, combining SIMPSON simulations with experiments on a perfluorinated salt.',k:['¹³C','¹⁹F','35 kHz MAS','SIMPSON'],s:'decouple'},
- {t:'NV centres in diamond',tag:'Research interest',d:'Spin-1 Hamiltonian and ODMR, decoherence from the NV–P1 spin bath, dynamical decoupling, and NV-detected nano-NMR.',k:['ODMR','T₂ and T₂*','Dynamical decoupling','Nano-NMR'],s:'nv'}
+ {t:'Low-power ¹⁹F decoupling under fast MAS',tag:'Simulations and experiments',d:'Testing how well low-power ¹⁹F decoupling works at 35 kHz MAS for ¹³C detection, combining SIMPSON simulations with experiments on a perfluorinated salt.',k:['¹³C','¹⁹F','35 kHz MAS','SIMPSON'],s:'decouple'}
 ];
 const pics={
  nasicon:'<svg viewBox="0 0 300 120" aria-hidden="true">'+[40,90,140,190,240].map((x,i)=>'<circle cx="'+x+'" cy="'+(i%2?44:76)+'" r="13" fill="#a66bff" opacity=".85"/>').join('')+[65,115,165,215].map((x,i)=>'<rect x="'+(x-7)+'" y="'+(i%2?70:38)+'" width="14" height="14" fill="#d9c2ff" transform="rotate(45 '+x+' '+(i%2?77:45)+')"/>').join('')+'<text x="14" y="112" fill="#a99cc2" font-size="12">Na⁺ sites in a phosphate framework</text></svg>',
- decouple:'<svg viewBox="0 0 300 120" aria-hidden="true"><line x1="14" y1="40" x2="286" y2="40" stroke="#2a2140"/><line x1="14" y1="88" x2="286" y2="88" stroke="#2a2140"/><rect x="24" y="14" width="18" height="26" fill="#a66bff"/><text x="50" y="30" fill="#a99cc2" font-size="12">¹³C</text>'+Array.from({length:22},(_,i)=>'<rect x="'+(52+i*10.5)+'" y="'+(i%2?72:76)+'" width="8" height="'+(i%2?16:12)+'" fill="#d9c2ff" opacity=".8"/>').join('')+'<text x="20" y="80" fill="#a99cc2" font-size="12">¹⁹F</text><text x="52" y="112" fill="#a99cc2" font-size="12">low-power decoupling during acquisition</text></svg>',
- nv:'<svg viewBox="0 0 300 120" aria-hidden="true"><line x1="40" y1="96" x2="120" y2="96" stroke="#f1ecfa" stroke-width="2"/><line x1="40" y1="36" x2="120" y2="36" stroke="#f1ecfa" stroke-width="2"/><line x1="40" y1="22" x2="120" y2="22" stroke="#f1ecfa" stroke-width="2"/><text x="128" y="100" fill="#a99cc2" font-size="12">mₛ = 0</text><text x="128" y="40" fill="#a99cc2" font-size="12">mₛ = ±1</text><path d="M80 94 L80 40" stroke="#a66bff" stroke-width="2"/><text x="86" y="70" fill="#a66bff" font-size="12">D ≈ 2.87 GHz</text><path d="M200 30 Q230 100 260 30" fill="none" stroke="#d9c2ff" stroke-width="2.5"/><text x="196" y="112" fill="#a99cc2" font-size="12">ODMR dip</text></svg>'
+ decouple:'<svg viewBox="0 0 300 120" aria-hidden="true"><line x1="14" y1="40" x2="286" y2="40" stroke="#2a2140"/><line x1="14" y1="88" x2="286" y2="88" stroke="#2a2140"/><rect x="24" y="14" width="18" height="26" fill="#a66bff"/><text x="50" y="30" fill="#a99cc2" font-size="12">¹³C</text>'+Array.from({length:22},(_,i)=>'<rect x="'+(52+i*10.5)+'" y="'+(i%2?72:76)+'" width="8" height="'+(i%2?16:12)+'" fill="#d9c2ff" opacity=".8"/>').join('')+'<text x="20" y="80" fill="#a99cc2" font-size="12">¹⁹F</text><text x="52" y="112" fill="#a99cc2" font-size="12">low-power decoupling during acquisition</text></svg>'
 };
 document.getElementById('cards').innerHTML=cards.map(c=>'<article class="card">'+pics[c.s]+'<span class="tag'+(c.c?' c':'')+'">'+c.tag+'</span><h3>'+c.t+'</h3><p>'+c.d+'</p><div class="tags">'+c.k.map(x=>'<span>'+x+'</span>').join('')+'</div></article>').join('');
 
@@ -254,8 +252,6 @@ document.getElementById('cl').innerHTML=cl.map(([a,b,u])=>'<a href="'+u+'">'+a+'
 const LC={Python:'#a66bff',Tcl:'#7c4dcc',TeX:'#d9c2ff',JavaScript:'#c79bff'};
 const repos=[
  {n:'SIMPSON-Numerical-Simulations-Plottiing-Scripts',u:'https://github.com/manpriitrao-acad/SIMPSON-Numerical-Simulations-Plottiing-Scripts',d:'Python scripts for plotting the output of SIMPSON solid-state NMR numerical simulations.',l:'Python',s:'Public',t:['simpson','solid-state-nmr','plotting']},
- {n:'nv-spin-hamiltonian',d:'NV ground-state spin-1 Hamiltonian with zero-field splitting and Zeeman term; ODMR spectra as a function of field strength and angle.',l:'Python',s:'Planned',t:['nv-center','odmr','quantum-sensing']},
- {n:'cce-nv-p1-bath',d:'Cluster-correlation expansion of NV coherence decay in a P1 electron-spin bath, with Hahn echo and CPMG decoupling.',l:'Python',s:'Planned',t:['decoherence','cce','open-quantum-systems']},
  {n:'simpson-19f-decoupling',d:'SIMPSON input files for low-power ¹⁹F decoupling during ¹³C acquisition at 35 kHz MAS.',l:'Tcl',s:'In progress',t:['solid-state-nmr','decoupling','simpson']},
  {n:'mas-sideband-sim',d:'Magic-angle spinning sideband patterns from chemical shift anisotropy, compared with a Herzfeld–Berger style analysis.',l:'Python',s:'Planned',t:['mas','csa','nmr']},
  {n:'spin-dynamics-derivations',d:'Step-by-step derivations of density-matrix evolution, rotating frame and average Hamiltonian theory, written for chemists.',l:'TeX',s:'In progress',t:['spin-dynamics','latex','notes']},
