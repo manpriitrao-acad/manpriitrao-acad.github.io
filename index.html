@@ -277,9 +277,9 @@ function draw(){const s=q.value.trim().toLowerCase();
 const cv=document.getElementById('bgfx'),cx2=cv.getContext('2d');let W2=0,H2=0,last=0;
 function size(){const d=Math.min(devicePixelRatio||1,1.5);W2=innerWidth;H2=innerHeight;cv.width=W2*d;cv.height=H2*d;cx2.setTransform(d,0,0,d,0,0)}
 function frame(t){const g=cx2.createLinearGradient(0,0,W2,H2);g.addColorStop(0,'#1d4ed8');g.addColorStop(.5,'#0ea5e9');g.addColorStop(1,'#22d3ee');
- cx2.clearRect(0,0,W2,H2);const glow=cx2.createRadialGradient(W2*.8,H2*.2,0,W2*.8,H2*.2,Math.max(W2,H2)*.7);glow.addColorStop(0,'rgba(14,165,233,.18)');glow.addColorStop(1,'rgba(0,0,0,0)');cx2.fillStyle=glow;cx2.fillRect(0,0,W2,H2);
- cx2.strokeStyle=g;cx2.lineWidth=1.2;const n=16,s=t/1000;
- for(let k=0;k<n;k++){const base=H2*(.15+.7*k/(n-1)),A=18+14*Math.sin(k*.7),ph=k*.55;cx2.globalAlpha=.10+.22*(.5+.5*Math.sin(s*.4+k));cx2.beginPath();
+ cx2.clearRect(0,0,W2,H2);const glow=cx2.createRadialGradient(W2*.8,H2*.2,0,W2*.8,H2*.2,Math.max(W2,H2)*.7);glow.addColorStop(0,'rgba(14,165,233,.30)');glow.addColorStop(1,'rgba(0,0,0,0)');cx2.fillStyle=glow;cx2.fillRect(0,0,W2,H2);
+ cx2.strokeStyle=g;cx2.lineWidth=1.6;const n=16,s=t/1000;
+ for(let k=0;k<n;k++){const base=H2*(.15+.7*k/(n-1)),A=18+14*Math.sin(k*.7),ph=k*.55;cx2.globalAlpha=.20+.30*(.5+.5*Math.sin(s*.4+k));cx2.beginPath();
   for(let x=0;x<=W2;x+=8){const y=base+A*Math.sin(x*.006+s*.6+ph)+A*.6*Math.sin(x*.013-s*.35+ph*1.7);x?cx2.lineTo(x,y):cx2.moveTo(x,y)}cx2.stroke()}
  cx2.globalAlpha=1}
 function loop(t){if(!document.hidden&&t-last>33){last=t;frame(t)}requestAnimationFrame(loop)}
